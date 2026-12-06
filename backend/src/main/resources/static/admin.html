@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administration — AI CareerMatch</title>
+    <link rel="stylesheet" href="css/style.css?v=4">
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+        <header class="topbar" id="topbar"></header>
+        <main class="content">
+
+            <section class="view" id="view-dashboard" hidden>
+                <div class="page-head">
+                    <div><p>Platform indicators, updated live from the database.</p></div>
+                    <button type="button" class="btn btn-primary" id="exportPdfBtn"><i data-lucide="file-down"></i> Export PDF report</button>
+                </div>
+                <div class="kpis" id="adminKpis"></div>
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-head"><h3><i data-lucide="trending-up"></i> Most requested skills</h3></div>
+                        <div class="chart-box"><canvas id="chartSkills" aria-label="Most requested skills"></canvas></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-head"><h3><i data-lucide="pie-chart"></i> Applications by status</h3></div>
+                        <div class="chart-box"><canvas id="chartStatus" aria-label="Applications by status"></canvas></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-head"><h3><i data-lucide="building-2"></i> Offers per company</h3></div>
+                        <div class="chart-box"><canvas id="chartCompanies" aria-label="Offers per company"></canvas></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-head"><h3><i data-lucide="user-plus"></i> New accounts (last 14 days)</h3></div>
+                        <div class="chart-box"><canvas id="chartRegistrations" aria-label="New accounts"></canvas></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="view" id="view-internships" hidden>
+                <div class="page-head">
+                    <div><p>All internship offers, including those published by recruiters.</p></div>
+                    <button type="button" class="btn btn-primary" id="newInternshipBtn"><i data-lucide="plus"></i> New offer</button>
+                </div>
+                <div class="filters" style="grid-template-columns: 1fr"><div><label for="searchInternships">Search</label><input type="search" id="searchInternships" placeholder="Title, company, location or skill"></div></div>
+                <div id="internshipsTable"></div>
+            </section>
+
+            <section class="view" id="view-students" hidden>
+                <div class="page-head">
+                    <div><p>Student profiles. Deleting a student also deletes their account, applications and CV.</p></div>
+                    <button type="button" class="btn btn-primary" id="newStudentBtn"><i data-lucide="plus"></i> New student</button>
+                </div>
+                <div class="filters" style="grid-template-columns: 1fr"><div><label for="searchStudents">Search</label><input type="search" id="searchStudents" placeholder="Name, email or skill"></div></div>
+                <div id="studentsTable"></div>
+            </section>
+
+            <section class="view" id="view-companies" hidden>
+                <div id="companiesTable"></div>
+            </section>
+
+            <section class="view" id="view-users" hidden>
+                <div class="filters" style="grid-template-columns: 1fr 1fr">
+                    <div><label for="fRole">Role</label>
+                        <select id="fRole"><option value="">All roles</option><option value="STUDENT">Students</option><option value="RECRUITER">Recruiters</option><option value="ADMIN">Administrators</option></select></div>
+                    <div><label for="fActive">Status</label>
+                        <select id="fActive"><option value="">All</option><option value="true">Active</option><option value="false">Deactivated</option></select></div>
+                </div>
+                <div id="usersTable"></div>
+            </section>
+
+            <section class="view" id="view-applications" hidden>
+                <div class="filters" style="grid-template-columns: 1fr 2fr">
+                    <div><label for="fAppStatus">Status</label>
+                        <select id="fAppStatus"><option value="">All statuses</option><option value="PENDING">Pending</option><option value="ACCEPTED">Accepted</option><option value="REJECTED">Declined</option></select></div>
+                    <div><label for="searchApps">Search</label><input type="search" id="searchApps" placeholder="Student, offer or company"></div>
+                </div>
+                <div id="applicationsTable"></div>
+            </section>
+
+            <section class="view" id="view-activity" hidden>
+                <div id="activityTable"></div>
+            </section>
+
+        </main>
+    </div>
+</div>
+
+<script src="vendor/lucide.min.js?v=4"></script>
+<script src="vendor/chart.umd.min.js?v=4"></script>
+<script src="vendor/jspdf.umd.min.js?v=4"></script>
+<script src="vendor/jspdf.plugin.autotable.min.js?v=4"></script>
+<script src="js/common.js?v=4"></script>
+<script src="js/charts.js?v=4"></script>
+<script src="js/admin.js?v=4"></script>
+</body>
+</html>

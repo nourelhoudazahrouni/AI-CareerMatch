@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign up — AI CareerMatch</title>
+    <link rel="stylesheet" href="css/style.css?v=4">
+</head>
+<body>
+
+<div class="auth-layout">
+    <aside class="auth-side">
+        <a class="logo" href="index.html"><span class="logo-mark"><i data-lucide="sparkles"></i></span>AI <span>CareerMatch</span></a>
+        <div>
+            <h2>Join AI CareerMatch.</h2>
+            <p>Students get ranked, explained recommendations. Companies get candidates ranked by compatibility.</p>
+            <ul>
+                <li><i data-lucide="file-text"></i> CV analysis and skill extraction</li>
+                <li><i data-lucide="target"></i> Explained compatibility scores</li>
+                <li><i data-lucide="route"></i> Personalized learning path</li>
+                <li><i data-lucide="building-2"></i> Recruiters rank candidates with AI</li>
+            </ul>
+        </div>
+        <p>© 2026 AI CareerMatch</p>
+    </aside>
+
+    <main class="auth-main">
+        <button type="button" class="btn btn-ghost btn-icon auth-theme" data-theme-icon></button>
+        <div class="auth-card">
+            <h1>Create your account</h1>
+            <p class="lead">Free for students and companies.</p>
+
+            <div class="tabs" role="tablist" aria-label="Account type">
+                <button type="button" class="tab" role="tab" id="tabStudent" aria-controls="studentForm" aria-selected="true"><i data-lucide="graduation-cap"></i> Student</button>
+                <button type="button" class="tab" role="tab" id="tabCompany" aria-controls="companyForm" aria-selected="false"><i data-lucide="building-2"></i> Company</button>
+            </div>
+
+            <form id="studentForm" role="tabpanel" aria-labelledby="tabStudent" novalidate>
+                <p class="form-error" role="alert"></p>
+                <div class="row-2">
+                <div class="field">
+                    <label for="firstname">First name</label>
+                    <input type="text" id="firstname" name="firstname" autocomplete="given-name" required>
+                    <p class="field-error" data-for="firstname"></p>
+                </div>
+                <div class="field">
+                    <label for="lastname">Last name</label>
+                    <input type="text" id="lastname" name="lastname" autocomplete="family-name" required>
+                    <p class="field-error" data-for="lastname"></p>
+                </div>
+                </div>
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" autocomplete="email" required>
+                    <p class="field-error" data-for="email"></p>
+                </div>
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" autocomplete="new-password" required>
+                    <p class="hint">At least 6 characters.</p>
+                    <p class="field-error" data-for="password"></p>
+                </div>
+                <div class="field">
+                    <label for="skills">Your skills</label>
+                    <input type="text" id="skills" name="skills" placeholder="Java, Python, SQL" required>
+                    <p class="hint">Separate with commas. You can also import your CV later to detect them.</p>
+                    <p class="field-error" data-for="skills"></p>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block btn-lg">Create my student account</button>
+            </form>
+
+            <form id="companyForm" role="tabpanel" aria-labelledby="tabCompany" novalidate hidden>
+                <p class="form-error" role="alert"></p>
+                <div class="field">
+                    <label for="companyName">Company name</label>
+                    <input type="text" id="companyName" name="companyName" autocomplete="organization" required>
+                    <p class="field-error" data-for="companyName"></p>
+                </div>
+                <div class="row-2">
+                <div class="field">
+                    <label for="sector">Sector</label>
+                    <input type="text" id="sector" name="sector" placeholder="Software, Banking…" required>
+                    <p class="field-error" data-for="sector"></p>
+                </div>
+                <div class="field">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" name="location" placeholder="Tunis" required>
+                    <p class="field-error" data-for="location"></p>
+                </div>
+                </div>
+                <div class="field">
+                    <label for="website">Website <span class="muted">(optional)</span></label>
+                    <input type="url" id="website" name="website" placeholder="https://">
+                    <p class="field-error" data-for="website"></p>
+                </div>
+                <div class="field">
+                    <label for="companyEmail">Professional email</label>
+                    <input type="email" id="companyEmail" name="email" autocomplete="email" required>
+                    <p class="field-error" data-for="email"></p>
+                </div>
+                <div class="field">
+                    <label for="companyPassword">Password</label>
+                    <input type="password" id="companyPassword" name="password" autocomplete="new-password" required>
+                    <p class="hint">At least 6 characters.</p>
+                    <p class="field-error" data-for="password"></p>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block btn-lg">Create my company account</button>
+            </form>
+
+            <p class="auth-switch">Already have an account? <a href="login.html">Log in</a></p>
+        </div>
+    </main>
+</div>
+
+<script src="vendor/lucide.min.js?v=4"></script>
+<script src="js/common.js?v=4"></script>
+<script src="js/register.js?v=4"></script>
+</body>
+</html>

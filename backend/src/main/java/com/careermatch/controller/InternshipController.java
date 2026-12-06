@@ -4,6 +4,7 @@ package com.careermatch.controller;
 import com.careermatch.model.Internship;
 import com.careermatch.service.InternshipService;
 
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -35,14 +36,14 @@ public class InternshipController {
     }
 
     @PostMapping
-    public Internship create(@RequestBody Internship internship) {
+    public Internship create(@Valid @RequestBody Internship internship) {
         return service.create(internship);
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<Internship> update(
             @PathVariable Long id,
-            @RequestBody Internship internship) {
+            @Valid @RequestBody Internship internship) {
 
         Internship updated = service.update(id, internship);
 

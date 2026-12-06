@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student space — AI CareerMatch</title>
+    <link rel="stylesheet" href="css/style.css?v=4">
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+        <header class="topbar" id="topbar"></header>
+        <main class="content">
+
+            <!-- Tableau de bord -->
+            <section class="view" id="view-dashboard" hidden>
+                <div class="kpis" id="studentKpis"></div>
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-head">
+                            <h3><i data-lucide="sparkles"></i> Top matches</h3>
+                            <a href="#recommendations" class="btn btn-ghost btn-sm">See all</a>
+                        </div>
+                        <div id="dashTop" class="offer-list"></div>
+                    </div>
+                    <div>
+                        <div class="card">
+                            <div class="card-head">
+                                <h3><i data-lucide="route"></i> Next skill to learn</h3>
+                                <a href="#learning" class="btn btn-ghost btn-sm">Learning path</a>
+                            </div>
+                            <div id="dashLearn"></div>
+                        </div>
+                        <div class="card">
+                            <div class="card-head">
+                                <h3><i data-lucide="send"></i> Latest applications</h3>
+                                <a href="#applications" class="btn btn-ghost btn-sm">See all</a>
+                            </div>
+                            <div id="dashApps"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profil et CV -->
+            <section class="view" id="view-profile" hidden>
+                <div class="layout-side">
+                    <form class="card" id="profileForm" novalidate>
+                        <div class="card-head"><h3><i data-lucide="user-round"></i> My information</h3></div>
+                        <p class="form-error" role="alert"></p>
+                        <div class="row-2">
+                            <div class="field">
+                                <label for="firstname">First name</label>
+                                <input type="text" id="firstname" name="firstname" autocomplete="given-name">
+                                <p class="field-error" data-for="firstname"></p>
+                            </div>
+                            <div class="field">
+                                <label for="lastname">Last name</label>
+                                <input type="text" id="lastname" name="lastname" autocomplete="family-name">
+                                <p class="field-error" data-for="lastname"></p>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="profileEmail">Email</label>
+                            <input type="email" id="profileEmail" disabled>
+                        </div>
+                        <div class="field">
+                            <label for="skills">My skills</label>
+                            <textarea id="skills" name="skills" rows="4"></textarea>
+                            <p class="hint">Separate skills with commas. Saving updates your recommendations.</p>
+                            <p class="field-error" data-for="skills"></p>
+                        </div>
+                        <button type="submit" class="btn btn-primary" id="saveProfileBtn"><i data-lucide="save"></i> Save my profile</button>
+                    </form>
+
+                    <div class="card">
+                        <div class="card-head">
+                            <h3><i data-lucide="file-text"></i> My CV</h3>
+                            <a id="viewCvLink" class="btn btn-secondary btn-sm" target="_blank" rel="noopener" hidden><i data-lucide="external-link"></i> View my CV</a>
+                        </div>
+                        <p class="muted" id="cvStatus">Import your CV as a PDF: the AI reads it and detects your skills. You then choose which ones to keep.</p>
+
+                        <label class="dropzone" id="dropzone" for="cvInput" style="margin-top:16px">
+                            <i data-lucide="upload-cloud"></i>
+                            <strong>Choose a PDF or drop it here</strong>
+                            <span class="muted">PDF only, 5 MB maximum</span>
+                        </label>
+                        <input type="file" id="cvInput" accept="application/pdf,.pdf" class="sr-only">
+                        <div class="progress-row" id="cvProgress" hidden><span class="spinner"></span> Analyzing your CV…</div>
+
+                        <div id="cvResult" hidden style="margin-top:20px">
+                            <h4 style="margin-bottom:6px">Detected skills</h4>
+                            <p class="hint" style="margin-bottom:12px" id="cvSummary"></p>
+                            <div class="chips" id="cvSkills"></div>
+                            <div class="field" style="margin-top:16px">
+                                <label for="extraSkill">Add a skill the AI missed</label>
+                                <div class="chat-form">
+                                    <input type="text" id="extraSkill" placeholder="e.g. Docker">
+                                    <button type="button" class="btn btn-secondary" id="addSkillBtn">Add</button>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-primary" id="mergeSkillsBtn"><i data-lucide="check"></i> Add selected to my skills</button>
+                                <button type="button" class="btn btn-secondary" id="replaceSkillsBtn">Replace my skills</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recommandations -->
+            <section class="view" id="view-recommendations" hidden>
+                <div class="filters">
+                    <div>
+                        <label for="fSearch">Search</label>
+                        <input type="search" id="fSearch" placeholder="Title, company or skill">
+                    </div>
+                    <div>
+                        <label for="fCompany">Company</label>
+                        <select id="fCompany"><option value="">All companies</option></select>
+                    </div>
+                    <div>
+                        <label for="fLocation">Location</label>
+                        <select id="fLocation"><option value="">All locations</option></select>
+                    </div>
+                    <div>
+                        <label for="fScore">Minimum score</label>
+                        <select id="fScore">
+                            <option value="0">All offers</option>
+                            <option value="0.01" selected>Any match</option>
+                            <option value="30">30% or more</option>
+                            <option value="60">60% or more</option>
+                            <option value="80">80% or more</option>
+                        </select>
+                    </div>
+                </div>
+                <p class="muted" id="recoStatus" role="status" style="margin-bottom:14px"></p>
+                <div class="offer-list" id="recoList"></div>
+            </section>
+
+            <!-- Favoris -->
+            <section class="view" id="view-favorites" hidden>
+                <div class="offer-list" id="favList"></div>
+            </section>
+
+            <!-- Candidatures -->
+            <section class="view" id="view-applications" hidden>
+                <div id="appsTable"></div>
+            </section>
+
+            <!-- Parcours d'apprentissage -->
+            <section class="view" id="view-learning" hidden>
+                <div class="card">
+                    <div class="card-head"><h3><i data-lucide="route"></i> Your personalized learning path</h3></div>
+                    <p class="muted" style="margin-bottom:18px">Skills you are missing, ordered by how much they would raise your compatibility scores across all offers. Every resource is free.</p>
+                    <ol class="path" id="learnPath"></ol>
+                </div>
+            </section>
+
+            <!-- Assistant -->
+            <section class="view" id="view-assistant" hidden>
+                <div class="card chat">
+                    <div class="chat-log" id="chatLog" aria-live="polite"></div>
+                    <div class="chat-suggestions" id="chatSuggestions"></div>
+                    <form class="chat-form" id="chatForm">
+                        <label for="chatInput" class="sr-only">Your question</label>
+                        <input type="text" id="chatInput" placeholder="Ask about internships, skills, your CV…" autocomplete="off" maxlength="500">
+                        <button type="submit" class="btn btn-primary"><i data-lucide="send"></i> Send</button>
+                    </form>
+                </div>
+            </section>
+
+        </main>
+    </div>
+</div>
+
+<script src="vendor/lucide.min.js?v=4"></script>
+<script src="js/common.js?v=4"></script>
+<script src="js/student.js?v=4"></script>
+</body>
+</html>

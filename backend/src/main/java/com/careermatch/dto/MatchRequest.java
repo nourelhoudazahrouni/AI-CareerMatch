@@ -1,10 +1,9 @@
-
 package com.careermatch.dto;
 
 import java.util.List;
-import com.careermatch.model.Internship;
 
+/** Requête envoyée au service IA : compétences + stages à comparer. */
 public record MatchRequest(
     String skills,
-    List<Internship> internships
+    List<AiInternship> internships
 ) {}
